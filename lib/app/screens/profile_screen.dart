@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weather_app/app/core/theme/app_theme.dart';
 import 'package:weather_app/presentation/bloc/weather/weather_block.dart';
 
 import 'package:weather_app/presentation/bloc/weather/weather_event.dart';
@@ -19,8 +20,8 @@ class _ProfileScreenState extends State<ProfileScreen>
   late final Animation<double> fadeAnimation;
   late final Animation<Offset> slideAnimation;
 
-  // ── Settings State ───────────────────────────
-  bool _isDarkMode = false;
+ 
+  bool _isDarkMode = true;
   bool _notificationsOn = true;
   String _selectedUnit = 'Celsius'; // or 'Fahrenheit'
   String _selectedLanguage = 'English';
@@ -63,7 +64,6 @@ class _ProfileScreenState extends State<ProfileScreen>
     super.dispose();
   }
 
-  // ── Load saved preferences ───────────────────
   Future<void> _loadPreferences() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -75,7 +75,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     });
   }
 
-  // ── Save a preference ────────────────────────
+ 
   Future<void> _savePref(String key, dynamic value) async {
     final prefs = await SharedPreferences.getInstance();
     if (value is bool) await prefs.setBool(key, value);
@@ -87,7 +87,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     return Scaffold(
       body: Stack(
         children: [
-          // Background gradient
+        
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -112,15 +112,15 @@ class _ProfileScreenState extends State<ProfileScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // ── Weather Summary Card ─────────────────
+                      
                       _WeatherSummaryCard(),
                       const SizedBox(height: 24),
 
-                      // ── Section: Units ───────────────────────
-                      _sectionTitle('⚙️  Preferences'),
+                      
+                      _sectionTitle('  Preferences'),
                       const SizedBox(height: 10),
 
-                      // Temperature Unit Toggle
+                     
                       _SettingCard(
                         icon: Icons.thermostat,
                         title: 'Temperature Unit',
@@ -143,7 +143,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                                   : 'Fahrenheit';
                             });
                             _savePref('unit', _selectedUnit);
-                            // Reload weather with new unit
+                            
                             context.read<WeatherBloc>().add(
                               LoadWeatherByLocation(),
                             );
@@ -162,7 +162,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ),
                       const SizedBox(height: 10),
 
-                      // Dark Mode Toggle
+                      
                       _SwitchCard(
                         icon: Icons.dark_mode,
                         title: 'Dark Mode',
@@ -170,13 +170,15 @@ class _ProfileScreenState extends State<ProfileScreen>
                         value: _isDarkMode,
                         onChanged: (val) {
                           setState(() => _isDarkMode = val);
+
                           _savePref('darkMode', val);
-                          // TODO: connect to ThemeCubit when implemented
+
+                          context.read<ThemeCubit>().toggleTheme(val);
                         },
                       ),
                       const SizedBox(height: 10),
 
-                      // Notifications Toggle
+                      
                       _SwitchCard(
                         icon: Icons.notifications_active,
                         title: 'Weather Alerts',
@@ -189,7 +191,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ),
                       const SizedBox(height: 10),
 
-                      // Language Dropdown
+                     
                       _DropdownCard(
                         icon: Icons.language,
                         title: 'Language',
@@ -202,7 +204,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ),
                       const SizedBox(height: 10),
 
-                      // Refresh Rate Dropdown
                       _DropdownCard(
                         icon: Icons.refresh,
                         title: 'Auto Refresh',
@@ -216,8 +217,8 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                       const SizedBox(height: 24),
 
-                      // ── Section: Location ────────────────────
-                      _sectionTitle('📍  Location'),
+                      
+                      _sectionTitle('  Location'),
                       const SizedBox(height: 10),
 
                       _TapCard(
@@ -228,7 +229,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           context.read<WeatherBloc>().add(
                             LoadWeatherByLocation(),
                           );
-                          _showSnack(context, '📍 Fetching your location...');
+                          _showSnack(context, 'Fetching your location...');
                         },
                       ),
                       const SizedBox(height: 10),
@@ -242,8 +243,8 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                       const SizedBox(height: 24),
 
-                      // ── Section: About ───────────────────────
-                      _sectionTitle('ℹ️  About'),
+                    
+                      _sectionTitle('  About'),
                       const SizedBox(height: 10),
 
                       _TapCard(
@@ -259,7 +260,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         title: 'Send Feedback',
                         subtitle: 'Help us improve the app',
                         onTap: () =>
-                            _showSnack(context, '📧 Feedback sent! Thank you.'),
+                            _showSnack(context, ' Feedback sent! Thank you.'),
                       ),
                       const SizedBox(height: 10),
 
@@ -282,7 +283,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  // ── Section Title ────────────────────────────
+ 
   Widget _sectionTitle(String title) {
     return Text(
       title,
@@ -295,7 +296,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  // ── City Search Dialog ───────────────────────
+  
   void _showCitySearchDialog(BuildContext context) {
     final controller = TextEditingController();
     showDialog(
@@ -361,9 +362,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 }
 
-// ─────────────────────────────────────────────
-// WEATHER SUMMARY CARD (top of profile)
-// ─────────────────────────────────────────────
+
 class _WeatherSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -380,7 +379,7 @@ class _WeatherSummaryCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Location icon
+               
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
@@ -394,7 +393,7 @@ class _WeatherSummaryCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                // City + weather info
+              
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,7 +425,7 @@ class _WeatherSummaryCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Big temperature
+                
                 Text(
                   '${w.temperature.round()}°',
                   style: const TextStyle(
@@ -439,7 +438,7 @@ class _WeatherSummaryCard extends StatelessWidget {
             ),
           );
         }
-        // Placeholder when no data yet
+       
         return Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -463,9 +462,7 @@ class _WeatherSummaryCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// REUSABLE CARD WIDGETS
-// ─────────────────────────────────────────────
+
 class _SettingCard extends StatelessWidget {
   final IconData icon;
   final String title;

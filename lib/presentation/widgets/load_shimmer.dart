@@ -16,38 +16,37 @@ class LoadingShimmer extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
 
-            // City name placeholder
+          
             _ShimmerBox(width: 180, height: 32, borderRadius: 8),
             const SizedBox(height: 12),
 
-            // Date placeholder
             _ShimmerBox(width: 120, height: 16, borderRadius: 6),
             const SizedBox(height: 32),
 
-            // Weather animation placeholder (circle)
+            
             _ShimmerBox(width: 180, height: 180, borderRadius: 90),
             const SizedBox(height: 24),
 
-            // Temperature placeholder
+           
             _ShimmerBox(width: 140, height: 80, borderRadius: 12),
             const SizedBox(height: 12),
 
-            // Condition text placeholder
+           
             _ShimmerBox(width: 100, height: 20, borderRadius: 6),
             const SizedBox(height: 40),
 
-            // Info row (Humidity | Wind | Feels Like)
+           
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [_ShimmerTile(), _ShimmerTile(), _ShimmerTile()],
             ),
             const SizedBox(height: 40),
 
-            // Hourly forecast header
+         
             _ShimmerBox(width: 120, height: 18, borderRadius: 6),
             const SizedBox(height: 16),
 
-            // Hourly forecast horizontal list
+           
             SizedBox(
               height: 100,
               child: ListView.separated(
@@ -60,11 +59,11 @@ class LoadingShimmer extends StatelessWidget {
             ),
             const SizedBox(height: 40),
 
-            // Daily forecast header
+            
             _ShimmerBox(width: 120, height: 18, borderRadius: 6),
             const SizedBox(height: 16),
 
-            // Daily forecast tiles
+          
             ...List.generate(
               5,
               (_) => Padding(
@@ -83,7 +82,7 @@ class LoadingShimmer extends StatelessWidget {
   }
 }
 
-// Reusable shimmer box
+
 class _ShimmerBox extends StatelessWidget {
   final double width;
   final double height;
@@ -108,7 +107,7 @@ class _ShimmerBox extends StatelessWidget {
   }
 }
 
-//Reusable shimmer info tile (label + value stacked)
+
 class _ShimmerTile extends StatelessWidget {
   const _ShimmerTile();
 

@@ -60,7 +60,7 @@ class _WeatherScreenState extends State<WeatherScreen>
           builder: (context, scrollController) {
             return Container(
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.7),
+                color: Colors.black.withValues(alpha: 0.7),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(30),
                 ),
@@ -113,33 +113,31 @@ class _WeatherScreenState extends State<WeatherScreen>
                   end: Alignment.bottomRight,
                 ),
               ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.wifi_off, color: Colors.white, size: 60),
-                    const SizedBox(height: 16),
-                    Text(
-                      state.message,
-                      style: const TextStyle(color: Colors.white),
-                      textAlign: TextAlign.center,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.wifi_off, color: Colors.white, size: 60),
+                  const SizedBox(height: 16),
+                  Text(
+                    state.message,
+                    style: const TextStyle(color: Colors.white),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 20),
+                  ElevatedButton.icon(
+                    onPressed: () => context.read<WeatherBloc>().add(
+                      LoadWeatherByLocation(),
                     ),
-                    const SizedBox(height: 20),
-                    ElevatedButton.icon(
-                      onPressed: () => context.read<WeatherBloc>().add(
-                        LoadWeatherByLocation(),
-                      ),
-                      icon: const Icon(Icons.refresh),
-                      label: const Text('Retry'),
-                    ),
-                  ],
-                ),
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Retry'),
+                  ),
+                ],
               ),
             ),
           );
         }
 
-        // ── Loaded ───────────────────────────────────────────
+        
         if (state is WeatherLoaded) {
           final w = state.weather; // shorthand
           context.read<ForecastCubit>().loadForecast(
@@ -150,7 +148,6 @@ class _WeatherScreenState extends State<WeatherScreen>
           return Scaffold(
             body: Stack(
               children: [
-                // 🌈 Gradient Background (changes by condition)
                 AnimatedContainer(
                   duration: const Duration(seconds: 3),
                   decoration: BoxDecoration(
@@ -158,7 +155,6 @@ class _WeatherScreenState extends State<WeatherScreen>
                   ),
                 ),
 
-                // ✨ Content
                 SafeArea(
                   child: RefreshIndicator(
                     onRefresh: () async => context.read<WeatherBloc>().add(
@@ -175,124 +171,128 @@ class _WeatherScreenState extends State<WeatherScreen>
                             children: [
                               const SizedBox(height: 40),
 
-                              // 🌤 Weather Card
-                              Container(
-                                width: size.width * 0.85,
-                                padding: const EdgeInsets.all(24),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(25),
-                                  color: Colors.white.withOpacity(0.15),
-                                  border: Border.all(
-                                    color: Colors.white.withOpacity(0.2),
+                              
+                              Center(
+                                child: Container(
+                                  width: size.width * 0.85,
+                                  padding: const EdgeInsets.all(24),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(25),
+                                    color: Colors.white.withValues(alpha: 0.15),
+                                    border: Border.all(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                child: Column(
-                                  children: [
-                                    // ✅ Real Lottie animation
-                                    Lottie.asset(
-                                      WeatherIconMapper.getAnimation(
-                                        w.condition,
-                                      ),
-                                      width: 120,
-                                      height: 120,
-                                      errorBuilder: (_, __, ___) => const Icon(
-                                        Icons.cloud,
-                                        size: 80,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-
-                                    const SizedBox(height: 10),
-
-                                    // ✅ Real temperature
-                                    Text(
-                                      '${w.temperature.round()}°C',
-                                      style: const TextStyle(
-                                        fontSize: 48,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-
-                                    // ✅ Real city + country
-                                    Text(
-                                      '${w.cityName}, ${w.country}',
-                                      style: const TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-
-                                    const SizedBox(height: 6),
-
-                                    // ✅ Real condition
-                                    Text(
-                                      w.description.toUpperCase(),
-                                      style: const TextStyle(
-                                        color: Colors.white70,
-                                      ),
-                                    ),
-
-                                    const SizedBox(height: 16),
-                                    const Divider(color: Colors.white24),
-                                    const SizedBox(height: 12),
-
-                                    // ✅ Real extra info row
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                  child: Center(
+                                    child: Column(
                                       children: [
-                                        _InfoTile(
-                                          icon: Icons.water_drop,
-                                          label: 'Humidity',
-                                          value: '${w.humidity}%',
-                                        ),
-                                        _InfoTile(
-                                          icon: Icons.air,
-                                          label: 'Wind',
-                                          value: '${w.windSpeed} m/s',
-                                        ),
-                                        _InfoTile(
-                                          icon: Icons.thermostat,
-                                          label: 'Feels Like',
-                                          value: '${w.feelsLike.round()}°C',
-                                        ),
-                                      ],
-                                    ),
-
-                                    const SizedBox(height: 12),
-
-                                    // ✅ Real sunrise / sunset
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        _InfoTile(
-                                          icon: Icons.wb_twilight,
-                                          label: 'Sunrise',
-                                          value: DateFormatter.toTime(
-                                            w.sunrise,
+                                        
+                                        Lottie.asset(
+                                          WeatherIconMapper.getAnimation(
+                                            w.condition,
+                                          ),
+                                          width: 120,
+                                          height: 120,
+                                          errorBuilder: (_, _, _) => const Icon(
+                                            Icons.cloud,
+                                            size: 80,
+                                            color: Colors.white,
                                           ),
                                         ),
-                                        _InfoTile(
-                                          icon: Icons.nights_stay,
-                                          label: 'Sunset',
-                                          value: DateFormatter.toTime(w.sunset),
+
+                                        const SizedBox(height: 10),
+
+                                        Text(
+                                          '${w.temperature.round()}°C',
+                                          style: const TextStyle(
+                                            fontSize: 48,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
                                         ),
-                                        _InfoTile(
-                                          icon: Icons.compress,
-                                          label: 'Pressure',
-                                          value: '${w.pressure} hPa',
+
+                                       
+                                        Text(
+                                          '${w.cityName}, ${w.country}',
+                                          style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 18,
+                                          ),
+                                        ),
+
+                                        const SizedBox(height: 6),
+
+                                        Text(
+                                          w.description.toUpperCase(),
+                                          style: const TextStyle(
+                                            color: Colors.white70,
+                                          ),
+                                        ),
+
+                                        const SizedBox(height: 16),
+                                        const Divider(color: Colors.white24),
+                                        const SizedBox(height: 12),
+
+                                       
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          children: [
+                                            _InfoTile(
+                                              icon: Icons.water_drop,
+                                              label: 'Humidity',
+                                              value: '${w.humidity}%',
+                                            ),
+                                            _InfoTile(
+                                              icon: Icons.air,
+                                              label: 'Wind',
+                                              value: '${w.windSpeed} m/s',
+                                            ),
+                                            _InfoTile(
+                                              icon: Icons.thermostat,
+                                              label: 'Feels Like',
+                                              value: '${w.feelsLike.round()}°C',
+                                            ),
+                                          ],
+                                        ),
+
+                                        const SizedBox(height: 12),
+
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          children: [
+                                            _InfoTile(
+                                              icon: Icons.wb_twilight,
+                                              label: 'Sunrise',
+                                              value: DateFormatter.toTime(
+                                                w.sunrise,
+                                              ),
+                                            ),
+                                            _InfoTile(
+                                              icon: Icons.nights_stay,
+                                              label: 'Sunset',
+                                              value: DateFormatter.toTime(
+                                                w.sunset,
+                                              ),
+                                            ),
+                                            _InfoTile(
+                                              icon: Icons.compress,
+                                              label: 'Pressure',
+                                              value: '${w.pressure} hPa',
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
 
                               const SizedBox(height: 40),
 
-                              // 👆 Tap for forecast
                               GestureDetector(
                                 onTap: _openForecast,
                                 child: Column(
@@ -337,13 +337,13 @@ class _WeatherScreenState extends State<WeatherScreen>
           );
         }
 
-        // ── Initial (fallback) ───────────────────────────────
+       
         return const SizedBox();
       },
     );
   }
 
-  // Changes background gradient based on weather condition
+  
   LinearGradient _gradientByCondition(String condition) {
     final c = condition.toLowerCase();
     if (c.contains('clear') || c.contains('sunny')) {
@@ -374,7 +374,7 @@ class _WeatherScreenState extends State<WeatherScreen>
         end: Alignment.bottomRight,
       );
     }
-    // Default cloudy
+    
     return const LinearGradient(
       colors: [Color(0xff4facfe), Color(0xff00f2fe), Color(0xff667eea)],
       begin: Alignment.topLeft,
@@ -383,7 +383,7 @@ class _WeatherScreenState extends State<WeatherScreen>
   }
 }
 
-// Reusable info tile widget
+
 class _InfoTile extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -415,5 +415,25 @@ class _InfoTile extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+
+class LanguageCubit extends Cubit<Locale> {
+  LanguageCubit() : super(const Locale('en'));
+
+  void changeLanguage(String language) {
+    switch (language) {
+      case 'Nepali':
+        emit(const Locale('ne'));
+        break;
+
+      case 'Hindi':
+        emit(const Locale('hi'));
+        break;
+
+      default:
+        emit(const Locale('en'));
+    }
   }
 }

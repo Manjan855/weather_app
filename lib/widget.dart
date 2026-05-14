@@ -8,9 +8,7 @@ import 'package:weather_app/domain/entities/forecast_entites.dart';
 import 'package:weather_app/presentation/bloc/forecast/forecast_cubit.dart';
 import 'package:weather_app/presentation/bloc/forecast/forecast_state.dart';
 
-// ─────────────────────────────────────────────
-// HOURLY FORECAST WIDGET (next 12 hours)
-// ─────────────────────────────────────────────
+
 Widget hourlyForecast() {
   return BlocBuilder<ForecastCubit, ForecastState>(
     builder: (context, state) {
@@ -33,9 +31,6 @@ Widget hourlyForecast() {
   );
 }
 
-// ─────────────────────────────────────────────
-// WEEKLY FORECAST WIDGET (next 7 days)
-// ─────────────────────────────────────────────
 Widget weeklyForecast() {
   return BlocBuilder<ForecastCubit, ForecastState>(
     builder: (context, state) {
@@ -58,9 +53,7 @@ Widget weeklyForecast() {
   );
 }
 
-// ─────────────────────────────────────────────
-// HELPER: Pick one reading per day (closest to noon)
-// ─────────────────────────────────────────────
+
 List<ForecastItemEntity> _getDailyItems(List<ForecastItemEntity> items) {
   final Map<String, ForecastItemEntity> dayMap = {};
 
@@ -71,7 +64,7 @@ List<ForecastItemEntity> _getDailyItems(List<ForecastItemEntity> items) {
     if (!dayMap.containsKey(dayKey)) {
       dayMap[dayKey] = item;
     } else {
-      // Prefer reading closest to 12:00 PM
+     
       final existing = DateTime.fromMillisecondsSinceEpoch(
         dayMap[dayKey]!.dt * 1000,
       );
@@ -86,9 +79,7 @@ List<ForecastItemEntity> _getDailyItems(List<ForecastItemEntity> items) {
   return dayMap.values.take(7).toList();
 }
 
-// ─────────────────────────────────────────────
-// HOURLY LIST UI
-// ─────────────────────────────────────────────
+
 class _HourlyList extends StatelessWidget {
   final List<ForecastItemEntity> items;
   const _HourlyList({required this.items});
@@ -134,7 +125,7 @@ class _HourlyList extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Time
+                    
                     Text(
                       time,
                       style: const TextStyle(
@@ -158,7 +149,7 @@ class _HourlyList extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
 
-                    // Temperature
+                   
                     Text(
                       '$temp°C',
                       style: const TextStyle(
@@ -168,7 +159,7 @@ class _HourlyList extends StatelessWidget {
                       ),
                     ),
 
-                    // Rain chance (only show if > 0%)
+                   
                     if (pop > 0)
                       Text(
                         '💧$pop%',
@@ -188,9 +179,7 @@ class _HourlyList extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// WEEKLY LIST UI
-// ─────────────────────────────────────────────
+
 class _WeeklyList extends StatelessWidget {
   final List<ForecastItemEntity> items;
   const _WeeklyList({required this.items});
@@ -234,7 +223,7 @@ class _WeeklyList extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  // Day name + date
+                 
                   Expanded(
                     flex: 3,
                     child: Column(
@@ -259,7 +248,7 @@ class _WeeklyList extends StatelessWidget {
                     ),
                   ),
 
-                  // Rain chance
+                 
                   if (pop > 0)
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -272,7 +261,7 @@ class _WeeklyList extends StatelessWidget {
                       ),
                     ),
 
-                  // Lottie icon
+                  
                   Lottie.asset(
                     animPath,
                     width: 40,
@@ -285,7 +274,7 @@ class _WeeklyList extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
 
-                  // Min / Max temp
+                 
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
@@ -316,9 +305,7 @@ class _WeeklyList extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// SHIMMER PLACEHOLDERS (while loading)
-// ─────────────────────────────────────────────
+
 class _HourlyShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/app/core/constants/app_colors.dart';
 
 class AppTheme {
@@ -33,4 +34,13 @@ class AppTheme {
       error: Colors.redAccent,
     ),
   );
+}
+
+
+class ThemeCubit extends Cubit<ThemeMode> {
+  ThemeCubit() : super(ThemeMode.dark);
+
+  void toggleTheme(bool isDark) {
+    emit(isDark ? ThemeMode.dark : ThemeMode.light);
+  }
 }
