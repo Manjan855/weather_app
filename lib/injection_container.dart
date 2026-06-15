@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weather_app/app/core/network/dio_client.dart';
 import 'package:weather_app/app/core/network/network_info.dart';
+import 'package:weather_app/app/core/theme/themecubit.dart';
 import 'package:weather_app/app/data/datasources/weather_local_datasources.dart';
 import 'package:weather_app/app/data/datasources/weather_remote_datasources.dart';
 import 'package:weather_app/app/data/repositories/weather_repositories_impl.dart';
@@ -13,12 +14,14 @@ import 'domain/repositories/weather_repository.dart';
 import 'domain/usecases/get_current_weather.dart';
 import 'domain/usecases/get_forecast.dart';
 
-
 final sl = GetIt.instance; // sl = service locator
 
 Future<void> init() async {
   // sl.registerFactory(() => ForecastCubit(getForecastByCoords: sl()));
-  sl.registerFactory(()=> ForecastCubit(getForecastByCoords: sl()));
+  sl.registerLazySingleton<ThemeCubit>(
+    () => ThemeCubit(sl<SharedPreferences>()),
+  );
+  sl.registerFactory(() => ForecastCubit(getForecastByCoords: sl()));
   // BLoC
   sl.registerFactory(() => WeatherBloc(getByCoords: sl(), getByCity: sl()));
 
@@ -46,6 +49,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => Connectivity());
 
   // External
-  final sharedPrefs = await SharedPreferences.getInstance();
-  sl.registerLazySingleton(() => sharedPrefs);
+  // final sharedPrefs = await SharedPreferences.getInstance();
+  // sl.registerLazySingleton(() => sharedPrefs);
+  final prefs = await SharedPreferences.getInstance();
+  sl.registerSingleton<SharedPreferences>(prefs);
 }

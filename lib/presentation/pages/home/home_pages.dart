@@ -41,14 +41,13 @@ class _HomePageState extends State<HomePage> {
               AppColors.nightStart,
             ],
           ),
-
-          //   gradient: LinearGradient(
-          //     begin: Alignment.topCenter,
-          //     end: Alignment.bottomCenter,
-          //     colors: [AppColors.dayStart, AppColors.dayEnd],
-          //   ),
+          // gradient: LinearGradient(
+          //   begin: Alignment.topCenter,
+          //   end: Alignment.bottomCenter,
+          //   colors: [AppColors.dayStart, AppColors.dayEnd],
+          // ),
         ),
-       
+
         child: SafeArea(
           child: IndexedStack(index: currentIndex, children: screens),
         ),

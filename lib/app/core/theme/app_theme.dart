@@ -1,9 +1,14 @@
+
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/app/core/constants/app_colors.dart';
 
-class AppTheme {
-  static final ThemeData lightTheme = ThemeData(
+enum AppTheme { light, dark }
+
+class AppThemeData {
+  AppThemeData._();
+  static const Color _primary = Color(0xFF1565C0);
+
+  static final ThemeData light = ThemeData(
     brightness: Brightness.light,
     primaryColor: AppColors.textPrimary,
     scaffoldBackgroundColor: Colors.lightBlueAccent,
@@ -18,8 +23,10 @@ class AppTheme {
       secondary: Colors.cyan,
       error: Colors.redAccent,
     ),
+   
   );
-  static final ThemeData darkTheme = ThemeData(
+
+  static final ThemeData dark = ThemeData(
     brightness: Brightness.dark,
     primaryColor: Colors.greenAccent,
     scaffoldBackgroundColor: Colors.black,
@@ -34,13 +41,4 @@ class AppTheme {
       error: Colors.redAccent,
     ),
   );
-}
-
-
-class ThemeCubit extends Cubit<ThemeMode> {
-  ThemeCubit() : super(ThemeMode.dark);
-
-  void toggleTheme(bool isDark) {
-    emit(isDark ? ThemeMode.dark : ThemeMode.light);
-  }
 }

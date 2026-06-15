@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weather_app/app/core/theme/app_theme.dart';
+import 'package:weather_app/app/core/theme/themecubit.dart';
 import 'package:weather_app/presentation/bloc/weather/weather_block.dart';
 
 import 'package:weather_app/presentation/bloc/weather/weather_event.dart';
@@ -163,17 +164,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                       const SizedBox(height: 10),
 
                       
-                      _SwitchCard(
+                     _SwitchCard(
                         icon: Icons.dark_mode,
                         title: 'Dark Mode',
                         subtitle: 'Change app appearance',
-                        value: _isDarkMode,
-                        onChanged: (val) {
-                          setState(() => _isDarkMode = val);
-
-                          _savePref('darkMode', val);
-
-                          context.read<ThemeCubit>().toggleTheme(val);
+                        value: context.watch<ThemeCubit>().state.isDark,
+                        onChanged: (_) {
+                          context.read<ThemeCubit>().toggleTheme();
                         },
                       ),
                       const SizedBox(height: 10),
